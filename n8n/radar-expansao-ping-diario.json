@@ -1,0 +1,59 @@
+{
+  "name": "radar-expansao-ping-diario",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "c34e626d-b79b-4106-93e3-0b43dde6762b",
+      "name": "Todo dia as 06:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select now() as ping, count(*) as tabelas from information_schema.tables where table_schema in ('bronze','silver','gold')"
+      },
+      "id": "c51670a1-2057-4f91-8e42-59005b038674",
+      "name": "Ping no banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [224, 0],
+      "credentials": {
+        "postgres": {
+          "id": "D2zeYQrYgHc8XpbN",
+          "name": "radar de expansao"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia as 06:00": {
+      "main": [
+        [
+          {
+            "node": "Ping no banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

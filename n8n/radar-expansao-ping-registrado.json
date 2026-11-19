@@ -1,0 +1,92 @@
+{
+  "name": "radar-expansao-ping-registrado",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 6,
+              "triggerAtMinute": 5
+            }
+          ]
+        }
+      },
+      "id": "588cbdff-a17e-41b0-8515-6b5698ac18e3",
+      "name": "Todo dia as 06:05",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select now() as ping, count(*) as tabelas from information_schema.tables where table_schema in ('bronze','silver','gold')"
+      },
+      "id": "d915689e-4dab-4286-8bb4-2a6a2a18306e",
+      "name": "Consulta ao banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [224, 0],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "D2zeYQrYgHc8XpbN",
+          "name": "radar de expansao"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "insert into ops.log_execucoes (workflow, status, mensagem, n8n_execution_id) values ($1, $2, $3, $4)",
+        "options": {
+          "queryReplacement": "={{ ['ping_diario', $json.error ? 'erro' : 'sucesso', $json.error ? String($json.message || $json.error.description || 'erro sem mensagem') : ('consulta ok, ' + $json.tabelas + ' tabelas'), String($execution.id)] }}"
+        }
+      },
+      "id": "5a5ab1b1-6e91-4b8b-a012-a9b3c6ba1bbe",
+      "name": "Registra resultado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [448, 0],
+      "credentials": {
+        "postgres": {
+          "id": "D2zeYQrYgHc8XpbN",
+          "name": "radar de expansao"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia as 06:05": {
+      "main": [
+        [
+          {
+            "node": "Consulta ao banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consulta ao banco": {
+      "main": [
+        [
+          {
+            "node": "Registra resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

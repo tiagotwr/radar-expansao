@@ -43,6 +43,7 @@ A fundação está pronta: documentação, exploração das APIs, banco no Supab
 - Concorrência medida pelo CEMPRE (tabela 9528, 2022 a 2024), com crescimento comparado só dentro de cada série.
 - Registro das execuções do n8n em `ops.log_execucoes`, schema fora da API pública.
 - O dashboard será em Streamlit, que é a exigência do desafio. Um frontend próprio, se houver, é extra.
+- O GitHub não será conectado ao Supabase: um banco só e SQL já versionados em `sql/` não justificam a integração, e as branches de preview são um recurso pago. Se um dia fizer falta, basta reorganizar `sql/` em `supabase/migrations`.
 
 ## Decisões pendentes
 
@@ -54,7 +55,6 @@ A fundação está pronta: documentação, exploração das APIs, banco no Supab
 - [ ] Ativar RLS nas 13 tabelas das camadas (defesa extra, hoje a chave pública não tem acesso aos schemas).
 - [ ] Desativar o workflow `radar-expansao-ping-diario`, já coberto pelo registrado.
 - [ ] Limpar as 4 linhas de teste de `ops.log_execucoes` (ids 1 a 4).
-- [ ] Conectar o repositório do GitHub ao Supabase.
 
 ## Próximos passos, em ordem
 

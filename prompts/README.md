@@ -1,0 +1,27 @@
+# Registro de prompts
+
+Uma nota por etapa, nomeada `NN-etapa-assunto.md`. Use o modelo abaixo.
+
+## Modelo
+
+```markdown
+# NN. Etapa: assunto
+
+- Data:
+- Ferramenta/modelo:
+
+## Prompt
+(texto exato enviado)
+
+## O que a IA entregou
+(resumo do resultado)
+
+## O que eu ajustei
+(correções, cortes, decisões minhas e por quê)
+```
+
+## Índice
+
+| Nº | Etapa | Arquivo |
+| --- | --- | --- |
+| 01 | Planejamento, exploração das APIs, banco e automação | [01-planejamento-e-exploracao.md](01-planejamento-e-exploracao.md) |

@@ -1,0 +1,80 @@
+# agents.md: regras da casa para a IA
+
+Este arquivo vale para qualquer assistente de IA que trabalhe neste repositório (Claude Code, Cursor, ChatGPT, etc.).
+
+## Antes de qualquer tarefa
+
+1. Ler [prd.md](prd.md) e [spec.md](spec.md).
+2. Confirmar em qual etapa e camada a tarefa se encaixa.
+3. Se a tarefa contradiz o PRD ou o spec, parar e perguntar.
+
+## Estrutura de pastas
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/ingestao/` | Scripts que chamam IBGE e BCB e gravam na bronze |
+| `src/transformacao/` | Scripts de bronze para silver e de silver para gold |
+| `src/app/` | Aplicação Streamlit |
+| `n8n/` | Workflow exportado (`.json`) e print da execução |
+| `prompts/` | Registro dos prompts usados, uma nota por etapa |
+| `docs/` | Prints e imagens usados no README, relatório de exploração das APIs e comparativo de verticais |
+| `sql/` | DDL numerado (`01_schemas_bronze.sql`, `02_silver.sql`, `03_gold.sql`, `04_ops.sql`). Idempotente, rodar em ordem |
+| `exploracao/` | Scripts descartáveis de análise e teste de carga. Não fazem parte do pipeline |
+
+## Convenções de nomes
+
+- Schemas: `bronze`, `silver`, `gold`.
+- Tabelas e colunas: `snake_case`, em português, sem acento.
+- Dimensões: `dim_<entidade>`. Fatos: `fato_<assunto>`. Bronze: `<fonte>_raw`.
+- Chaves: `municipio_id` (7 dígitos IBGE), `uf_id` (2 dígitos), `regiao_id`.
+- Arquivos Python: `snake_case.py`. Funções: verbo no infinitivo (`buscar_populacao`, `achatar_json`).
+- Constantes e variáveis de ambiente: `MAIUSCULAS_COM_UNDERLINE`.
+- Arquivos de prompts: `NN-etapa-assunto.md` (ex.: `01-planejamento-prd.md`).
+
+## A IA sempre deve
+
+- Ler o `prd.md` e o `spec.md` antes de qualquer tarefa.
+- Atualizar o `spec.md` no mesmo commit em que alterar o modelo de dados ou uma regra de transformação.
+- Ler credenciais de variáveis de ambiente (`.env`), nunca do código.
+- Gravar na bronze a resposta exata da API, com fonte, endpoint, parâmetros e data de ingestão.
+- Dividir chamadas do IBGE em lotes (estado e ano) e usar `try/except` com timeout.
+- Tornar os scripts idempotentes: rodar duas vezes não pode duplicar dados.
+- Explicar o que mudou e por quê ao final de cada tarefa.
+- Registrar o prompt relevante em `prompts/` (prompt, o que a IA entregou, o que foi ajustado).
+
+## A IA nunca deve
+
+- Apagar ou sobrescrever dados da bronze.
+- Transformar dado na ingestão. Transformação só na silver e na gold.
+- Colocar chaves, senhas ou URLs de conexão no código ou em commits.
+- Alterar o modelo de dados sem atualizar o `spec.md`.
+- Criar tabela na gold que não responda a uma pergunta do `prd.md`.
+- Pedir ao IBGE todos os municípios, todos os anos e várias variáveis numa só chamada.
+- Fazer `commit --amend`, `push --force` ou reescrever histórico sem pedido explícito.
+- Adicionar dependências sem registrá-las no `requirements.txt`.
+- Inventar dados ou preencher valores ausentes sem regra documentada.
+
+## Padrão de commits
+
+Formato: `tipo(escopo): descrição curta no imperativo`
+
+| Tipo | Uso |
+| --- | --- |
+| `docs` | prd, spec, agents, prompts, README |
+| `feat` | nova funcionalidade |
+| `fix` | correção de erro |
+| `refactor` | mudança sem alterar comportamento |
+| `chore` | configuração, dependências, .gitignore |
+| `data` | mudança de modelo ou carga de dados |
+
+Escopos: `bronze`, `silver`, `gold`, `n8n`, `app`, `docs`.
+
+Exemplos:
+
+```text
+docs(prd): define cliente e critérios do ranking
+feat(bronze): ingere população do IBGE em lotes por estado
+fix(silver): converte "..." em nulo na fato_pib
+```
+
+Um commit por mudança lógica. Nada de commit único "projeto final".

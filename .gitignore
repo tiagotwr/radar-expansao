@@ -1,0 +1,32 @@
+# Segredos
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dados locais
+*.csv
+*.parquet
+data/
+
+# Editor e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Material de apoio do curso (não vai para o repositório)
+DataCast/
+Desafio/
+
+# Ferramentas locais
+.claude/
+graphify-out/

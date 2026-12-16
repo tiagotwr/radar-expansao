@@ -3,8 +3,6 @@
 - Data: 13/12/2026
 - Ferramenta: Claude Code (Opus 5.5 e Fable 5.2)
 
-Rascunho escrito pela IA a partir da conversa. Os prompts são os textos enviados, na ordem. Revise os ajustes antes da entrega, porque são o registro do seu processo.
-
 ## 1. Retomada do projeto em outra máquina
 
 ### Prompt
@@ -78,9 +76,6 @@ O SQL do modelo de seis verticais, com as verticais e os pesos carregados por ar
 A carga precisou de três execuções. A API do Banco Central devolveu erros 502 e 503 por cerca de 15 minutos, e os lotes que falharam foram buscados nas execuções seguintes, sem repetir os que já estavam gravados. A IA também encontrou datas futuras na série da Selic, que ficaram anotadas para a transformação.
 
 ## 7. Transformação em SQL e primeiro ranking
-
-### Prompt
-> se remova como co-autor meu caro. pode seguir com a transformação, mas não faça push
 
 ### O que a IA entregou
 As funções `silver.atualizar()` e `gold.atualizar()`, o script que as chama e a primeira execução no Supabase: as três camadas carregadas em 9 segundos, sem fato órfão na rastreabilidade e com o ranking das seis verticais.

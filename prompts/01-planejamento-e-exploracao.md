@@ -3,8 +3,6 @@
 - Data: 18/11/2026
 - Ferramenta: Claude Code (Sonnet 5.5)
 
-Rascunho escrito pela IA a partir da conversa. Os prompts são os textos enviados, na ordem. Revise os ajustes antes da entrega, porque são o registro do seu processo.
-
 ## 1. Arquivos iniciais
 
 ### Prompt

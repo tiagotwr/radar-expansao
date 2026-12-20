@@ -1,0 +1,96 @@
+{
+  "name": "radar-expansao-ping-app",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 6,
+              "triggerAtMinute": 10
+            }
+          ]
+        }
+      },
+      "id": "7c1f3a52-0d4e-4b8a-9e61-3f2a8b5d1c70",
+      "name": "Todo dia as 06:10",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://radar-expansao-xperiun.streamlit.app/",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a4e92b17-6c3d-4f05-8b7a-52d9e1c3f8a4",
+      "name": "Abrir o app",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [224, 0],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 30000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "insert into ops.log_execucoes (workflow, status, mensagem, n8n_execution_id) values ($1, $2, $3, $4)",
+        "options": {
+          "queryReplacement": "={{ ['ping_app', ($json.error || $json.statusCode !== 200) ? 'erro' : 'sucesso', $json.error ? String($json.message || $json.error.description || 'erro sem mensagem') : ('app respondeu HTTP ' + $json.statusCode), String($execution.id)] }}"
+        }
+      },
+      "id": "e83d05c9-1b72-4a6f-a0d4-9c7b3e25f1a6",
+      "name": "Registra resultado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [448, 0],
+      "credentials": {
+        "postgres": {
+          "id": "D2zeYQrYgHc8XpbN",
+          "name": "radar de expansao"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia as 06:10": {
+      "main": [
+        [
+          {
+            "node": "Abrir o app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abrir o app": {
+      "main": [
+        [
+          {
+            "node": "Registra resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

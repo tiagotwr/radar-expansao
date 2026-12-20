@@ -161,6 +161,10 @@ O último nó grava o resumo no banco: 2 lotes pedidos, nenhum gravado de novo p
 
 Em 13/12/2026 a atualização rodou dez vezes, todas em modo manual: sete com sucesso e três com erro registrado no log, nas três porque a API do Banco Central estava fora do ar (respondeu 503 também em chamadas diretas). A primeira execução gravou 2 lotes, e as outras não gravaram nada de novo, porque o banco recusa um lote com a mesma chave. Nenhuma tabela das três camadas ficou com registro duplicado.
 
+Em 14/12/2026 a atualização rodou sozinha pelo agendamento das 06:30 (número 95960 no n8n). Terminou com sucesso em 24 segundos, e os 2 lotes passaram pela busca, pela gravação na bronze e pela transformação:
+
+![Execução agendada do workflow de atualização no n8n](docs/img/n8n.png)
+
 ## Como eu usei IA neste projeto
 
 O projeto foi construído com o Claude Code como parceiro de desenvolvimento. O [agents.md](agents.md) define as regras da casa, e o [prd.md](prd.md) e o [spec.md](spec.md) são lidos antes de cada tarefa. A IA explorou as APIs, escreveu a ingestão, as funções SQL de transformação, o workflow do n8n e o dashboard, e conferiu cada etapa contra os dados antes de seguir.
